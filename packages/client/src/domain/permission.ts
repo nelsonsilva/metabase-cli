@@ -101,6 +101,43 @@ export type PermissionGroupCreateInput = z.infer<typeof PermissionGroupCreateInp
 
 export const PermissionGroupUpdateInput = PermissionGroupCreateInput;
 export type PermissionGroupUpdateInput = PermissionGroupCreateInput;
+
+// A row and column security policy (a "sandbox", GTAP on the server): the group and table it
+// restricts, the card whose results replace the table for that group (`null` filters the table
+// itself), and how user attributes map onto the card's variables or the table's columns.
+export const Sandbox = z
+  .object({
+    id: z.number().int(),
+    group_id: z.number().int(),
+    table_id: z.number().int(),
+    card_id: z.number().int().nullable(),
+    attribute_remappings: z.record(z.string(), z.unknown()).nullable(),
+  })
+  .loose();
+export type Sandbox = z.infer<typeof Sandbox>;
+
+export const SandboxCompact = Sandbox.pick({
+  id: true,
+  group_id: true,
+  table_id: true,
+  card_id: true,
+  attribute_remappings: true,
+}).strip();
+export type SandboxCompact = z.infer<typeof SandboxCompact>;
+
+// A row and column security policy as a graph update creates or changes it: with an `id` it updates
+// that policy, without one it creates a policy for the group and table.
+export const SandboxInput = z
+  .object({
+    id: z.number().int().optional(),
+    group_id: z.number().int(),
+    table_id: z.number().int(),
+    card_id: z.number().int().nullable(),
+    attribute_remappings: z.record(z.string(), z.unknown()),
+  })
+  .strict();
+export type SandboxInput = z.infer<typeof SandboxInput>;
+
 // Only the groups and databases named in `groups` change; `revision` must be the latest the server
 // holds, or it rejects the update. The server reads `revision` as optional and also takes `force`,
 // which skips that check, and `impersonations`; both are left out, so an update never overwrites a
@@ -109,6 +146,7 @@ export const PermissionsGraphUpdateInput = z
   .object({
     revision: z.number().int().nonnegative(),
     groups: z.record(z.string(), z.record(z.string(), DatabasePermissions)),
+    sandboxes: z.array(SandboxInput).optional(),
   })
   .strict();
 export type PermissionsGraphUpdateInput = z.infer<typeof PermissionsGraphUpdateInput>;

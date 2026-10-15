@@ -374,6 +374,7 @@ const ALL_COMMANDS = [
   "group delete",
   "permission graph",
   "permission update-graph",
+  "sandbox list",
   "transform list",
   "transform get",
   "transform dependencies",

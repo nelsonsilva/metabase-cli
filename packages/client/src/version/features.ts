@@ -49,6 +49,7 @@ export const FEATURE_RULES = {
   remoteSyncTransformsSetting: { since: 59, until: 65 },
   contentTranslation: { since: 58, tokenFeature: "content_translation" },
   contentVerification: { since: 58, tokenFeature: "content_verification" },
+  rowSecurity: { since: 58, tokenFeature: "sandboxes" },
   transformTargetTableId: { since: 61 },
   transformSourceTablesAsList: { since: 60 },
   transformTargetTableLinkedOnCreate: { since: 61, until: 61 },

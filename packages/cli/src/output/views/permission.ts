@@ -2,6 +2,8 @@ import {
   type PermissionGroup,
   PermissionGroupCompact,
   PermissionsGraphRevision,
+  type Sandbox,
+  SandboxCompact,
   type SavedPermissionGroup,
   SavedPermissionGroupCompact,
 } from "@metabase/client/domain/permission";
@@ -30,4 +32,14 @@ export const savedPermissionGroupView: ResourceView<SavedPermissionGroup> = {
 export const permissionsGraphRevisionView: ResourceView<PermissionsGraphRevision> = {
   compactPick: PermissionsGraphRevision.pick({ revision: true }).strip(),
   tableColumns: [{ key: "revision", label: "Revision" }],
+};
+
+export const sandboxView: ResourceView<Sandbox> = {
+  compactPick: SandboxCompact,
+  tableColumns: [
+    { key: "id", label: "ID" },
+    { key: "group_id", label: "Group" },
+    { key: "table_id", label: "Table" },
+    { key: "card_id", label: "Card" },
+  ],
 };
